@@ -10,10 +10,10 @@
 /* safe-area padding: keep UI clear of the iOS status bar / notch */
 /* safe area: the app uses an absolutely-positioned scroll track + sticky nav,
    so plain html padding gets bypassed - offset both flow and sticky layers */
-html{padding-bottom:env(safe-area-inset-bottom)!important}
-nav{margin-top:env(safe-area-inset-top)!important;top:calc(0px + env(safe-area-inset-top))!important}
+html{padding-bottom:env(safe-area-inset-bottom)!important;background:#fff}
+nav{margin-top:calc(env(safe-area-inset-top) - 8px)!important;top:0!important}
 .group\/menu,.bits-menu,[role=dialog],[class*=popover]{touch-action:auto}
-.phone-track.is-on{top:0!important;height:100dvh!important;box-sizing:border-box!important;padding-top:env(safe-area-inset-top)!important}
+.phone-track.is-on{top:0!important;height:100dvh!important}
 </style>
 <meta name="apple-mobile-web-app-title" content="CalcES">
 <link rel="apple-touch-icon" href="./icon.png">
