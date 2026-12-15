@@ -12,6 +12,7 @@
    so plain html padding gets bypassed - offset both flow and sticky layers */
 html,body{height:100svh;background-color:#181210!important;overscroll-behavior-y:none}
 #__iosBg{position:fixed;inset:0;background:#181210;z-index:-999;pointer-events:none}
+html.iosapp body{zoom:.92}
 @supports (height:100lvh){html,body{height:100lvh}}
 #__iosSafeAreaHack .x{}html body .calc-header,html body nav,html body .calc-header *,html body header{background-color:#181210!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body nav{background-color:#181210!important;padding-top:env(safe-area-inset-top)!important;box-sizing:border-box!important}
@@ -28,7 +29,7 @@ nav{top:0!important}
 </style>
 <meta name="apple-mobile-web-app-title" content="CalcES">
 <link rel="apple-touch-icon" href="./icon.png">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=contain">
 <title>CalcES — Scientific Calculator</title>
 <meta name="description" content="Scientific calculator like Casio 991ES/991EX/991CW. Offline single-file build of mathda.com/calculator.">
 <meta name="theme-color" content="#0e0e0e">
@@ -281,5 +282,5 @@ return true}
 if(!patchMF(globalThis.MathfieldElement)){var tries=0,t=setInterval(function(){tries++;if(patchMF(globalThis.MathfieldElement)||tries>100)clearInterval(t)},100)}})();
 </script><script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}
-</script></body>
+</script><script>(function(){var sa=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(sa){document.documentElement.classList.add('iosapp')}})();</script></body>
 </html>
