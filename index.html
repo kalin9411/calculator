@@ -15,8 +15,11 @@ html,body{height:100svh;background-color:#181210!important;overscroll-behavior-y
 @supports (height:100lvh){html,body{height:100lvh}}
 #__iosSafeAreaHack .x{}html body .calc-header,html body nav,html body .calc-header *,html body header{background-color:#181210!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body nav{background-color:#181210!important;padding-top:env(safe-area-inset-top)!important;box-sizing:border-box!important}
+[data-name="brand-logo"],.calc-header-brand,[data-name*=logo i]{display:none!important}
 html body .phone-page__top,html body .calc-header-phone{background-color:#181210!important}
 html body *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* mathfield: suppress iOS text selection/callout over template slots */
+math-field,math-field *,[class*=mathlive]{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 body::before{content:'';position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 1px);background:#0d0b08;z-index:-1}
 nav{top:0!important}
 .group\/menu,.bits-menu,[role=dialog],[class*=popover]{touch-action:auto}
